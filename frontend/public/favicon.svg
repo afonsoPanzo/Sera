@@ -1,12 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#9A7BFF"/>
-      <stop offset="0.55" stop-color="#7332E9"/>
-      <stop offset="1" stop-color="#5A22C8"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#g)"/>
-  <text x="30" y="45" text-anchor="middle" fill="#fff" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="42">s</text>
-  <circle cx="47" cy="17" r="4.2" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <path d="M24 4c11.6 0 20 7.9 20 18.6S35.6 41.2 24 41.2c-2.2 0-4.3-.3-6.2-.8L8.4 44.6c-1 .4-2-.5-1.6-1.5l2.6-6.6C6 33.1 4 28.1 4 22.6 4 11.9 12.4 4 24 4z" fill="#0f6b56"/>
+  <path d="M29.6 15.6c-1.3-1.5-3.3-2.3-5.6-2.3-3.4 0-5.8 1.9-5.8 4.6 0 6 11.6 3.6 11.6 9.7 0 2.9-2.6 5-6.2 5-2.6 0-4.9-1-6.2-2.8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
 </svg>

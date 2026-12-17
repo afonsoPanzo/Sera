@@ -1,37 +1,26 @@
-import { useId } from 'react';
-
-/** Sera app mark: rounded square, violet gradient, lowercase "s" with a small spark. Vector, crisp at any size. */
-export function SeraMark({ size = 38 }: { size?: number }) {
-  const id = useId().replace(/:/g, '');
+/**
+ * Sera mark: a speech bubble whose tail points down-left, holding a small "s" path.
+ * One colour, built from simple geometry so it stays sharp from 16px to poster size.
+ */
+export function SeraMark({ size = 36, tone = 'brand' }: { size?: number; tone?: 'brand' | 'ink' | 'light' }) {
+  const fill = tone === 'light' ? '#ffffff' : tone === 'ink' ? 'var(--ink)' : 'var(--brand)';
+  const stroke = tone === 'light' ? 'var(--brand)' : '#ffffff';
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Sera" className="sera-mark">
-      <defs>
-        <linearGradient id={`g${id}`} x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#9A7BFF" />
-          <stop offset="0.55" stopColor="#7332E9" />
-          <stop offset="1" stopColor="#5A22C8" />
-        </linearGradient>
-        <linearGradient id={`h${id}`} x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#fff" stopOpacity=".28" />
-          <stop offset=".5" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="60" height="60" rx="18" fill={`url(#g${id})`} />
-      <rect x="2" y="2" width="60" height="60" rx="18" fill={`url(#h${id})`} />
-      <text x="30" y="45" textAnchor="middle" fill="#fff"
-        style={{ font: "800 42px Manrope, 'Segoe UI', Arial, sans-serif", letterSpacing: '-1px' }}>s</text>
-      <circle cx="47" cy="17" r="4.2" fill="#fff" />
+    <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Sera" className="sera-mark">
+      <path d="M24 4c11.6 0 20 7.9 20 18.6S35.6 41.2 24 41.2c-2.2 0-4.3-.3-6.2-.8L8.4 44.6c-1 .4-2-.5-1.6-1.5l2.6-6.6C6 33.1 4 28.1 4 22.6 4 11.9 12.4 4 24 4z" fill={fill} />
+      <path d="M29.6 15.6c-1.3-1.5-3.3-2.3-5.6-2.3-3.4 0-5.8 1.9-5.8 4.6 0 6 11.6 3.6 11.6 9.7 0 2.9-2.6 5-6.2 5-2.6 0-4.9-1-6.2-2.8"
+        fill="none" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" />
     </svg>
   );
 }
 
-/** Full lockup for dark backgrounds: mark + "sera" wordmark (+ optional tagline). */
+/** Mark + wordmark. The wordmark is set in the display serif to give the concierge a human voice. */
 export function SeraLogo({ tagline }: { tagline?: string }) {
   return (
     <span className="sera-logo">
-      <SeraMark size={38} />
+      <SeraMark size={34} />
       <span className="sera-logo-text">
-        <span className="sera-wordmark">sera</span>
+        <span className="sera-wordmark">Sera</span>
         {tagline && <small>{tagline}</small>}
       </span>
     </span>

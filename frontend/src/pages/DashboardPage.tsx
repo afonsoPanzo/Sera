@@ -1,7 +1,7 @@
-import { ArrowRight, CalendarClock, CheckCircle2, FileText, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarClock, CheckCircle2, FileText, MessageCircle, ShieldCheck } from 'lucide-react';
 import type { Deadline, ImpactReport, Mission, Student, StudentDocument } from '../api/types';
 import { formatDate } from '../utils';
-import { Badge, EmptyState, Panel, SeverityBadge, StatusBadge, VerificationBadge } from '../components/UI';
+import { Badge, Button, EmptyState, Panel, SeverityBadge, StatusBadge, VerificationBadge } from '../components/UI';
 import type { PageKey } from '../components/Shell';
 
 export function DashboardPage({
@@ -29,42 +29,26 @@ export function DashboardPage({
     <div className="page-stack">
       <div className="welcome-row">
         <div>
-          <div className="eyebrow"><span className="eyebrow-line" /> YOUR STUDENT LIFE, IN SYNC</div>
-          <h1>Good to see you, {firstName}<span className="wave">.</span></h1>
-          <p className="page-lede">Here’s what needs your attention today. Let’s keep everything moving.</p>
+          <div className="eyebrow">{new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</div>
+          <h1>Good to see you, <em>{firstName}</em>.</h1>
+          <p className="page-lede">{impact?.items?.length ? `${impact.items.length} thing${impact.items.length === 1 ? ' needs' : 's need'} your attention. Start with the one at the top.` : 'Nothing urgent today. Your records and deadlines are below.'}</p>
         </div>
-        <div className="welcome-date"><CalendarClock size={16} /> {new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</div>
+        <Button variant="secondary" onClick={() => onNavigate('assistant')}><MessageCircle size={15} /> Ask Sera</Button>
       </div>
 
-      <div className="metric-grid">
-        <div className="metric-card metric-purple">
-          <div className="metric-top"><span className="metric-icon"><FileText size={18} /></span><span className="metric-trend">Your library</span></div>
-          <div className="metric-number">{documents.length}<span> documents</span></div>
-          <div className="metric-foot">Academic and personal records</div>
-        </div>
-        <div className="metric-card metric-blue">
-          <div className="metric-top"><span className="metric-icon"><CheckCircle2 size={18} /></span><span className="metric-trend">In progress</span></div>
-          <div className="metric-number">{activeMissions}<span> missions</span></div>
-          <div className="metric-foot">Actions connected to your documents</div>
-        </div>
-        <div className="metric-card metric-amber">
-          <div className="metric-top"><span className="metric-icon"><CalendarClock size={18} /></span><span className="metric-trend">Coming up</span></div>
-          <div className="metric-number">{deadlines.length}<span> deadlines</span></div>
-          <div className="metric-foot">Dates that should stay on your radar</div>
-        </div>
-        <div className="metric-card metric-green">
-          <div className="metric-top"><span className="metric-icon"><ShieldCheck size={18} /></span><span className="metric-trend">Needs review</span></div>
-          <div className="metric-number">{pendingCount}<span> fields</span></div>
-          <div className="metric-foot">Extracted details awaiting confirmation</div>
-        </div>
-      </div>
+      <dl className="stat-strip">
+        <button type="button" onClick={() => onNavigate('documents')}><dt><FileText size={15} /> Documents</dt><dd>{documents.length}</dd><span>in your library</span></button>
+        <button type="button" onClick={() => onNavigate('missions')}><dt><CheckCircle2 size={15} /> Missions</dt><dd>{activeMissions}</dd><span>in progress</span></button>
+        <button type="button" onClick={() => onNavigate('missions')}><dt><CalendarClock size={15} /> Deadlines</dt><dd>{deadlines.length}</dd><span>on your radar</span></button>
+        <button type="button" className={pendingCount ? 'needs-review' : ''} onClick={() => onNavigate('documents')}><dt><ShieldCheck size={15} /> To confirm</dt><dd>{pendingCount}</dd><span>extracted fields</span></button>
+      </dl>
 
       <div className="dashboard-grid">
         <div className="dashboard-main-column">
           {impact?.items?.length ? (
             <Panel title="Priority attention" subtitle="A potential issue has been identified across your records." action={<button className="text-link" onClick={() => onNavigate('risks')}>View analysis <ArrowRight size={14} /></button>}>
               <div className="priority-card">
-                <div className="priority-heading"><div className="priority-symbol"><ShieldCheck size={18} /></div><SeverityBadge level={impact.overall_level} /></div>
+                <div className="priority-heading"><span className="priority-kicker">Top priority</span><SeverityBadge level={impact.overall_level} /></div>
                 <h3>{impact.items[0].mission_title || 'A mission may be at risk'}</h3>
                 <p>{impact.items[0].explanation}</p>
                 <div className="priority-bottom"><span>{impact.items.length} impact item{impact.items.length === 1 ? '' : 's'} identified</span><button className="button button-secondary button-sm" onClick={() => onNavigate('risks')}>Review why <ArrowRight size={14} /></button></div>
@@ -114,8 +98,10 @@ export function DashboardPage({
           </Panel>
 
           <div className="assistant-promo">
-            <div className="promo-orbit orbit-one" /><div className="promo-orbit orbit-two" />
-            <div className="promo-content"><div className="promo-icon"><Sparkles size={19} /></div><span className="promo-kicker">SERA INTELLIGENCE</span><h3>Make sense of the next step.</h3><p>Ask a question about your documents, deadlines or missions.</p><button onClick={() => onNavigate('assistant')}>Ask your assistant <ArrowRight size={15} /></button></div>
+            <span className="promo-kicker">Not sure what a letter means?</span>
+            <h3>Paste it. Sera explains it in plain English.</h3>
+            <p>Dates and deadlines are found by code. ID and passport numbers are hidden.</p>
+            <button onClick={() => onNavigate('documents')}>Explain a letter <ArrowRight size={15} /></button>
           </div>
 
           <Panel title="Student profile" subtitle="Your demo workspace identity.">

@@ -55,7 +55,7 @@ export function ApprovalsPage({ approvals, missions, onChanged }: { approvals: A
   return (
     <div className="page-stack">
       <div className="page-heading-row">
-        <div><div className="eyebrow"><span className="eyebrow-line" /> HUMAN CONTROL, ALWAYS</div><h1>Approvals</h1><p className="page-lede">Review prepared actions before they are approved. Nothing is sent automatically.</p></div>
+        <div><div className="eyebrow">Human control, always</div><h1>Approvals</h1><p className="page-lede">Review prepared actions before they are approved. Nothing is sent automatically.</p></div>
         <Button onClick={() => setShowComposer((value) => !value)}><Plus size={16} /> Prepare an email</Button>
       </div>
 

@@ -50,7 +50,7 @@ export function RisksPage({ documents, impact, onReport }: { documents: StudentD
   return (
     <div className="page-stack">
       <div className="page-heading-row">
-        <div><div className="eyebrow"><span className="eyebrow-line" /> UNDERSTAND THE CONSEQUENCES</div><h1>Risk analysis</h1><p className="page-lede">See how documents, requirements and deadlines affect your missions—and understand why.</p></div>
+        <div><div className="eyebrow">Understand the consequences</div><h1>Risk check</h1><p className="page-lede">See how documents, requirements and deadlines affect your missions, and why.</p></div>
         <Button variant="secondary" onClick={() => void runCurrent()} disabled={busy}><RefreshCw size={15} className={busy ? 'spin' : ''} /> Recalculate impact</Button>
       </div>
 

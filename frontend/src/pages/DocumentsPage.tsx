@@ -74,7 +74,7 @@ export function DocumentsPage({ documents, onChanged }: { documents: StudentDocu
   return (
     <div className="page-stack">
       <div className="page-heading-row">
-        <div><div className="eyebrow"><span className="eyebrow-line" /> YOUR SOURCE OF TRUTH</div><h1>My documents</h1><p className="page-lede">Your records are the evidence behind your student journey. Review what the system extracts.</p></div>
+        <div><div className="eyebrow">Your source of truth</div><h1>My documents</h1><p className="page-lede">Your records are the evidence behind your student journey. Review what the system extracts.</p></div>
         <Button onClick={() => fileRef.current?.click()} disabled={uploading}><UploadCloud size={16} /> {uploading ? 'Uploading…' : 'Upload document'}</Button>
         <input ref={fileRef} type="file" accept=".pdf,.txt,.png,.jpg,.jpeg" className="visually-hidden" onChange={(event) => void handleUpload(event.target.files?.[0])} />
       </div>

@@ -1,6 +1,16 @@
 # Sera Frontend
 
-A React + TypeScript + Vite frontend for the Sera student command centre. It connects to the Python/FastAPI backend in `../backend` (see the root README to start it) and uses the fixed demo student ID `stu-demo`. Based on the original UI from github.com/chriscodes404/Sera.
+A React + TypeScript + Vite frontend for Sera, the campus concierge. It connects to the Python/FastAPI backend in `../backend` (see the root README to start it) and uses the fixed demo student ID `stu-demo`.
+
+This is frontend v2 (December 2026). The hackathon version started from the UI in github.com/chriscodes404/Sera; v2 replaces that interface with a new design. The API layer (`src/api`) is unchanged.
+
+## Design
+
+- **Look:** warm paper background, ink text, one deep green (`--brand: #0f6b56`) for actions. Red only for real risks, amber only for things waiting on the student.
+- **Type:** Instrument Serif for page titles and big numbers, Inter for everything else. Both are self-hosted through `@fontsource`, so the app makes no font requests to Google.
+- **Layout:** a left navigation on desktop; on phones (under 900px) a bottom tab bar with Demo, Ask, Home, Docs and More.
+- **Accessibility:** body text is 15px, every control has a visible focus ring, the live status is announced with `aria-live`, and animations stop when the system asks for reduced motion.
+- **Tokens:** all colours, radii and fonts are CSS variables at the top of `src/index.css`.
 
 ## Requirements
 

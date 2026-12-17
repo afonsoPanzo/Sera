@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, Bot, GraduationCap, HeartPulse, Languages, Landmark, MessageCircle, RotateCcw, Sparkles, UserRound } from 'lucide-react';
+import { ArrowUp, GraduationCap, HeartPulse, Languages, Landmark, MessageCircle, RotateCcw, UserRound } from 'lucide-react';
 import type { ChatHistoryItem, ChatLanguage, SeraAction, Topic, TopicInfo } from '../api/types';
 import { ActionBar } from '../components/ActionBar';
 import { endpoints } from '../api/client';
 import { Button, Notice } from '../components/UI';
 import { RichText, SpeakButton } from '../components/RichText';
+import { SeraMark } from '../components/Logo';
 
 interface VisibleMessage extends ChatHistoryItem {
   id: string;
@@ -16,8 +17,8 @@ interface VisibleMessage extends ChatHistoryItem {
 }
 
 const WELCOME: Record<'en' | 'hu', string> = {
-  en: "Hi, I'm Sera. Ask me about healthcare, university, immigration or Hungarian translations. Pick a topic on the right for better answers.",
-  hu: 'Szia, Sera vagyok. Kérdezz egészségügyről, egyetemről, bevándorlásról vagy fordításról. Válassz témát a jobb oldalon.',
+  en: "Hi, I'm Sera. Ask me about healthcare, university, immigration or Hungarian translations. Pick a topic above for better answers.",
+  hu: 'Szia, Sera vagyok. Kérdezz egészségügyről, egyetemről, bevándorlásról vagy fordításról. Válassz témát fent.',
 };
 
 const TOPIC_ICONS: Record<Topic, JSX.Element> = {
@@ -50,9 +51,16 @@ export function AssistantPage() {
   const [error, setError] = useState('');
   const [mockMode, setMockMode] = useState<boolean | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { endpoints.topics().then(setTopics).catch(() => undefined); }, []);
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, sending]);
+  useEffect(() => {
+    // Scroll the message list itself, so the page heading stays where it is.
+    const list = listRef.current;
+    if (!list || messages.length < 2) return;
+    if (list.scrollHeight > list.clientHeight) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    else bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [messages, sending]);
   useEffect(() => {
     setMessages((current) => (current.length === 1 && current[0].id === 'welcome' ? [welcome(uiLang)] : current));
   }, [uiLang]);
@@ -94,7 +102,7 @@ export function AssistantPage() {
   return (
     <div className="page-stack assistant-page">
       <div className="page-heading-row">
-        <div><div className="eyebrow"><span className="eyebrow-line" /> STUDENT LIFE IN HUNGARY</div><h1>Ask Sera</h1><p className="page-lede">Healthcare, university, immigration and Hungarian translations, in English or Hungarian.</p></div>
+        <div><div className="eyebrow">Student life in Hungary</div><h1>Ask Sera, <em>in English or Hungarian</em>.</h1><p className="page-lede">Healthcare, university, immigration and translations. Answers come from verified notes, with sources.</p></div>
         <div className="assistant-controls">
           <div className="lang-switch" role="group" aria-label="Answer language">
             {(['auto', 'en', 'hu'] as ChatLanguage[]).map((l) => (
@@ -118,10 +126,10 @@ export function AssistantPage() {
 
       <div className="chat-layout">
         <section className="chat-panel">
-          <div className="chat-header"><div className="chat-agent-mark"><Sparkles size={18} /></div><div><strong>Sera</strong><span><i /> {activeTopic ? activeTopic.label[uiLang] : (uiLang === 'hu' ? 'Általános' : 'General')} · {language === 'auto' ? 'Auto language' : language.toUpperCase()}</span></div>{mockMode !== null && <span className={`mock-indicator ${mockMode ? 'is-mock' : 'is-live'}`}>{mockMode ? 'Mock mode' : 'AI response'}</span>}</div>
-          <div className="chat-messages">
+          <div className="chat-header"><div className="chat-agent-mark"><SeraMark size={30} /></div><div><strong>Sera</strong><span><i /> {activeTopic ? activeTopic.label[uiLang] : (uiLang === 'hu' ? 'Általános' : 'General')} · {language === 'auto' ? 'Auto language' : language.toUpperCase()}</span></div>{mockMode !== null && <span className={`mock-indicator ${mockMode ? 'is-mock' : 'is-live'}`}>{mockMode ? 'Mock mode' : 'AI response'}</span>}</div>
+          <div className="chat-messages" ref={listRef} aria-live="polite">
             {messages.map((message) => <div className={`chat-message ${message.role}`} key={message.id}>
-              <div className="chat-message-avatar">{message.role === 'assistant' ? <Bot size={17} /> : <UserRound size={17} />}</div>
+              <div className="chat-message-avatar">{message.role === 'assistant' ? <SeraMark size={30} /> : <UserRound size={17} />}</div>
               <div className="chat-message-content">
                 <div className="chat-message-bubble">{message.role === 'assistant' ? <RichText text={message.content} /> : message.content}</div>
                 {message.role === 'assistant' && <ActionBar actions={message.actions} />}
@@ -131,7 +139,7 @@ export function AssistantPage() {
                 </div>}
               </div>
             </div>)}
-            {sending && <div className="chat-message assistant"><div className="chat-message-avatar"><Bot size={17} /></div><div className="chat-message-content"><div className="typing-indicator"><i /><i /><i /></div><span className="chat-message-meta">{uiLang === 'hu' ? 'Sera gondolkodik…' : 'Sera is thinking…'}</span></div></div>}
+            {sending && <div className="chat-message assistant"><div className="chat-message-avatar"><SeraMark size={30} /></div><div className="chat-message-content"><div className="typing-indicator"><i /><i /><i /></div><span className="chat-message-meta">{uiLang === 'hu' ? 'Sera gondolkodik…' : 'Sera is thinking…'}</span></div></div>}
             <div ref={bottomRef} />
           </div>
           {error && <div className="chat-error"><Notice tone="danger">{error}</Notice></div>}

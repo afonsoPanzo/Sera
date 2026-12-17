@@ -90,7 +90,7 @@ export function MissionsPage({ missions, documents, onChanged }: { missions: Mis
   return (
     <div className="page-stack">
       <div className="page-heading-row">
-        <div><div className="eyebrow"><span className="eyebrow-line" /> TURN INTENT INTO ACTION</div><h1>Missions</h1><p className="page-lede">Track the actions and requirements connected to your student records.</p></div>
+        <div><div className="eyebrow">Turn intent into action</div><h1>Missions</h1><p className="page-lede">Track the actions and requirements connected to your student records.</p></div>
         <Button onClick={() => setShowCreate((value) => !value)}><Plus size={16} /> New mission</Button>
       </div>
 

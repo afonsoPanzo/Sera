@@ -3,7 +3,11 @@
 **Sera helps international students in Debrecen get things done in Hungarian: it answers their questions in English or Hungarian, explains official letters, and, with their permission, calls the campus doctor in Hungarian to book an appointment.**
 
 **Track:** Autonomous Agents and Intelligent Systems
-**Event:** GDG unideb Hackathon 2026
+**Event:** Agentic AI Hackathon: Innovate & Build, GDG on Campus University of Debrecen & ISU Informatics, 21 November 2026, Debrecen
+
+**Afonso Nteka Panzo** · Software Engineer
+
+![Sera live demo: the student's message, Sera's question and the confirmed appointment](docs/screenshots/live-demo-desktop.png)
 
 ---
 
@@ -86,8 +90,9 @@ As the rules ask, here is everything we used:
 - **APIs:** Google **Gemini API** (via its OpenAI-compatible endpoint), **ElevenLabs** Conversational AI agents + text-to-speech, **Twilio** (phone number, connected through ElevenLabs), Google Maps search links (no API key).
 - **Frameworks and libraries:** FastAPI, Pydantic, httpx, pypdf (backend); React, TypeScript, Vite, lucide-react icons (frontend).
 - **Infrastructure:** Cloudflare Tunnel (`cloudflared`) to receive the post-call webhook on a laptop.
-- **Starting point / template:** the frontend UI started from the repository [chriscodes404/Sera](https://github.com/chriscodes404/Sera) and was then connected to this backend and extended (Ask Sera, Live demo, Document Help, action buttons, voice).
-- **AI assistants:** **Claude Code** (Anthropic) wrote most of the backend, the frontend changes and the tests together with the team. **ChatGPT** was used for planning and splitting the work. The ElevenLabs agent prompt was written by the team.
+- **Starting point / template:** for the hackathon, the frontend UI started from the repository [chriscodes404/Sera](https://github.com/chriscodes404/Sera) and was then connected to this backend and extended (Ask Sera, Live demo, Document Help, action buttons, voice).
+- **Frontend v2 (December 2026):** after the hackathon, the interface was redesigned and rewritten: new visual identity and logo, new navigation with a phone tab bar, a new Live demo screen (conversation on one side, live mission on the other), larger readable text and self-hosted fonts. The API calls, data flow and rules (permission before any action, failures shown as failures) did not change.
+- **AI assistants:** **Claude Code** (Anthropic) wrote most of the backend, the frontend changes and the tests together with the team, and helped with the frontend v2 redesign. **ChatGPT** was used for planning and splitting the work. The ElevenLabs agent prompt was written by the team.
 - **Knowledge base:** `backend/knowledge/*.md`, researched from university and official pages (sources listed in each file). Facts were collected with AI-assisted web search and should be double-checked before real use.
 
 ## Project structure
